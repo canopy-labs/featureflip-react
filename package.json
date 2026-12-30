@@ -1,6 +1,6 @@
 {
   "name": "@featureflip/react",
-  "version": "2.20.2",
+  "version": "2.21.0",
   "description": "React SDK for Featureflip - React bindings for feature flag evaluation",
   "keywords": [
     "feature-flags",
@@ -63,8 +63,8 @@
     "jsdom": "^31.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
     "vite-plugin-dts": "^5.1.2",
     "vitest": "^5.1.2"
   },

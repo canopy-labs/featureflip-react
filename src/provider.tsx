@@ -100,8 +100,16 @@ export function FeatureflipProvider({
 
     const client = clientRef.current;
 
-    const handleReady = () => setIsReady(true);
+    // `initialize()` still settles for a client this effect has since closed.
+    // Letting it report ready would mark the provider ready before the live
+    // client is, and that client's own ready would then change no state: no
+    // re-render, and the page stays on default values.
+    let active = true;
+    const handleReady = () => {
+      if (active) setIsReady(true);
+    };
     const handleError = (err: unknown) => {
+      if (!active) return;
       setIsError(true);
       setError(err instanceof Error ? err : new Error(String(err)));
     };
@@ -121,6 +129,7 @@ export function FeatureflipProvider({
       .catch(handleError);
 
     return () => {
+      active = false;
       client.off('ready', handleReady);
       client.off('error', handleError);
       client.close();

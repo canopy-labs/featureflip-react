@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.21.0 — 2026-12-29
+
+### Fixed
+
+- In development with React `StrictMode`, a page could stay on default flag values after the flags had loaded, because the response to the discarded first client marked the provider ready too early.
+
 ## 2.20.2 — 2026-12-22
 
 ### Changed
